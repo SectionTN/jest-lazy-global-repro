@@ -1,0 +1,22 @@
+name: Repro
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  jest:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24.22.3', '24', '26.10.0', '26']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --version
+      - run: npm ci
+      - run: npm test
