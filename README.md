@@ -2,6 +2,8 @@
 
 Reproduces a Jest 30.5.2 bug: tearing down a test file runs the getter of a global that the test never read.
 
+Reported in [jestjs/jest#16585](https://github.com/jestjs/jest/issues/16585), with the fix in [jestjs/jest#16586](https://github.com/jestjs/jest/pull/16586).
+
 ## Run
 
 Run it on Node 22 or 24:
