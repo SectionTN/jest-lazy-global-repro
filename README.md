@@ -32,3 +32,5 @@ The [Repro workflow](.github/workflows/repro.yml) runs the test on each version:
 | 24.22.3 | Fails with the `ReferenceError`. |
 | 26.10.0 | Passes. The getter still runs and `require()` still throws, but Node returns `undefined` to Jest instead of the error. |
 | 26.13.1 | Passes. |
+
+`vm-getter.js` shows the Node 26 behavior without Jest. With `node vm-getter.js`, Node 24.22.3 prints `outside read: threw boom`, and Node 26.10.0 prints `outside read: no error, got undefined`.
